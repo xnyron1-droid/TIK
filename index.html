@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator Pangkat Pintar</title>
+    <script src="https://cdn.jsdelivr.net/npm/algebrite@1.4.0/dist/algebrite.bundle-for-browser.min.js"></script>
+    <style>
+        body { font-family: sans-serif; display: flex; justify-content: center; padding: 50px; background: #f4f4f9; }
+        .card { background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); width: 100%; max-width: 400px; }
+        input { width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ddd; border-radius: 5px; box-sizing: border-box; }
+        button { width: 100%; padding: 10px; background: #2ecc71; color: white; border: none; border-radius: 5px; cursor: pointer; }
+        button:hover { background: #27ae60; }
+        .result { margin-top: 20px; padding: 15px; background: #e8f5e9; border-left: 5px solid #2ecc71; }
+        code { background: #eee; padding: 2px 5px; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2>Kalkulator Pangkat</h2>
+    <p>Gunakan <code>^</code> untuk pangkat. <br>Contoh: <code>2^3</code> atau <code>(x^2)*(x^3)</code></p>
+    
+    <input type="text" id="inputSoal" placeholder="Masukkan soal (misal: 5^2)">
+    <button onclick="hitung()">Hitung Sekarang</button>
+
+    <div id="hasilContainer" class="result" style="display:none;">
+        <strong>Hasil:</strong>
+        <p id="teksHasil" style="font-size: 1.2em; color: #2c3e50;"></p>
+    </div>
+</div>
+
+<script>
+    function hitung() {
+        const input = document.getElementById('inputSoal').value;
+        const kontainer = document.getElementById('hasilContainer');
+        const teksHasil = document.getElementById('teksHasil');
+
+        try {
+            // Menggunakan Algebrite untuk menyederhanakan ekspresi
+            // Algebrite otomatis mengerti aturan eksponen seperti (a^n)*(a^m) = a^(n+m)
+            let jawaban = Algebrite.run(input).toString();
+
+            // Mempercantik tampilan pangkat dari ^ ke format visual jika perlu
+            teksHasil.innerText = jawaban;
+            kontainer.style.display = 'block';
+        } catch (error) {
+            alert("Format salah! Gunakan simbol ^ untuk pangkat.");
+        }
+    }
+</script>
+
+</body>
+</html>
